@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi RK4 Portofolio</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; background: #f6f7fb; }
+        h1 { margin-bottom: 8px; }
+        .card { background: #fff; padding: 16px 20px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); margin-bottom: 16px; }
+        .metrics { display: flex; gap: 16px; flex-wrap: wrap; }
+        .metric { background: #f1f3f8; padding: 12px 14px; border-radius: 8px; min-width: 140px; }
+        img { max-width: 100%; height: auto; border-radius: 10px; background: #fff; }
+        .footer { color: #555; font-size: 14px; }
+    </style>
+ </head>
+<body>
+    <h1>Simulasi RK4 Portofolio</h1>
+    <p>Overlay data asli (normalisasi) vs simulasi logistic dengan RK4.</p>
+
+    <div class="card metrics">
+        <div class="metric"><strong>r (laju)</strong><br>{{ "%.3f"|format(r) }}</div>
+        <div class="metric"><strong>K (daya dukung)</strong><br>{{ "%.3f"|format(K) }}</div>
+        <div class="metric"><strong>RMSE</strong><br>{{ "%.4f"|format(rmse) }}</div>
+        <div class="metric"><strong>Min Harga</strong><br>{{ "%.2f"|format(y_min) }}</div>
+        <div class="metric"><strong>Maks Harga</strong><br>{{ "%.2f"|format(y_max) }}</div>
+    </div>
+
+    <div class="card">
+        <img src="data:image/png;base64,{{ img_b64 }}" alt="Plot Overlay">
+    </div>
+
+    <div class="card footer">
+        <strong>Interpretasi singkat:</strong>
+        <ul>
+            <li>r semakin besar → kurva naik lebih cepat.</li>
+            <li>K mengatur batas atas normalisasi (0-1); dekat 1 berarti stabil di puncak.</li>
+            <li>RMSE rendah menandakan simulasi mendekati pola data.</li>
+        </ul>
+    </div>
+</body>
+</html>
+
